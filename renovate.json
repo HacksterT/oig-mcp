@@ -1,6 +1,24 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "PAUSE: hackathon judging runs November 30 to December 11, 2026 and main must stay the submitted state. The top-level schedule and lockFileMaintenance.schedule overrides below keep routine updates to January through November (the repo-health:active preset runs at 00:00-05:59 on the 1st of each month). Vulnerability-fix PRs ignore schedule and still open. After 2026-12-11, remove both overrides so the preset schedule applies again.",
   "extends": [
     "github>HacksterT/repo-health:active"
+  ],
+  "schedule": ["* 0-5 1 1-11 *"],
+  "lockFileMaintenance": {
+    "schedule": ["* 0-5 1 1-11 *"]
+  },
+  "packageRules": [
+    {
+      "description": "Moved from Dependabot: major version jumps are left for a deliberate upgrade (uv, github-actions, docker, npm).",
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      "description": "Moved from Dependabot: 3.11-slim to 3.15-slim reads as a minor update but changes Python itself, so hold Python at major and minor. New digests of 3.11-slim, with OS security fixes, still come through.",
+      "matchPackageNames": ["python", "docker.io/library/python"],
+      "matchUpdateTypes": ["major", "minor"],
+      "enabled": false
+    }
   ]
 }
