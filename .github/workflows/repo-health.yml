@@ -1,0 +1,22 @@
+# repo-health smoke test. Installed by sys-admin/repo-manage/onboard.py; reinstall rather than edit.
+# Proves each component still installs from its lockfile, builds, and starts.
+name: repo-health
+
+on:
+  schedule:
+    - cron: "17 9 * * 1"   # Mondays 09:17 UTC (04:17 ET), ahead of the Mac mini collector
+  pull_request:            # gives Renovate PRs a check, which automerge waits on
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - dir: "."
+            smoke: ""
+    uses: HacksterT/repo-health/.github/workflows/smoke.yml@main
+    with:
+      working-directory: ${{ matrix.dir }}
+      smoke: ${{ matrix.smoke }}
