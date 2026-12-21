@@ -1,13 +1,9 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "PAUSE: hackathon judging runs November 30 to December 11, 2026 and main must stay the submitted state. The top-level schedule and lockFileMaintenance.schedule overrides below keep routine updates to January through November (the repo-health:active preset runs at 00:00-05:59 on the 1st of each month). Vulnerability-fix PRs ignore schedule and still open. After 2026-12-11, remove both overrides so the preset schedule applies again.",
+  "description": "Hackathon freeze (November 30 to December 18, 2026) has ended; the December schedule overrides were removed so the github>HacksterT/repo-health:active preset schedule applies again. Vulnerability-fix PRs ignore schedule and still open.",
   "extends": [
     "github>HacksterT/repo-health:active"
   ],
-  "schedule": ["* 0-5 1 1-11 *"],
-  "lockFileMaintenance": {
-    "schedule": ["* 0-5 1 1-11 *"]
-  },
   "packageRules": [
     {
       "description": "Moved from Dependabot: major version jumps are left for a deliberate upgrade (uv, github-actions, docker, npm).",
