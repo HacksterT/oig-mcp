@@ -44,5 +44,12 @@ jobs:
         run: |
           uv export --frozen --all-groups --no-hashes --no-emit-project \
             --format requirements-txt > "$RUNNER_TEMP/requirements.txt"
+          # orjson 3.13.0 (the latest release, pulled in by arize-phoenix in the
+          # eval group) has four advisories with no fixed version upstream.
+          # Remove these ignores once orjson ships a fix.
           uvx pip-audit==2.10.1 -r "$RUNNER_TEMP/requirements.txt" \
-            --disable-pip --no-deps --progress-spinner off
+            --disable-pip --no-deps --progress-spinner off \
+            --ignore-vuln PYSEC-2026-4403 \
+            --ignore-vuln PYSEC-2026-4404 \
+            --ignore-vuln PYSEC-2026-4405 \
+            --ignore-vuln PYSEC-2026-4406
